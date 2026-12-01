@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>QA</title>
+<style>html,body{margin:0;padding:0;background:#000}iframe{border:0;display:block}</style>
+</head><body>
+<iframe id="frame" src="index.html"></iframe>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var W = Number(params.get('w')) || 1920;
+  var H = Number(params.get('h')) || 1080;
+  var frame = document.getElementById('frame');
+  frame.style.width = W + 'px';
+  frame.style.height = H + 'px';
+
+  frame.addEventListener('load', function () {
+    setTimeout(run, 3200);
+  });
+
+  function run() {
+    try {
+      var win = frame.contentWindow;
+      var doc = frame.contentDocument;
+      var out = { viewport: W + 'x' + H, scenes: [] };
+
+      // Freeze automatic playback so we can inspect each scene deterministically.
+      var pauseBtn = doc.getElementById('btn-play-pause');
+      if (pauseBtn) pauseBtn.click();
+
+      var style = doc.createElement('style');
+      style.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}';
+      doc.head.appendChild(style);
+
+      var scenes = Array.prototype.slice.call(doc.querySelectorAll('.scene'));
+      scenes.forEach(function (scene, idx) {
+        scenes.forEach(function (s) { s.classList.remove('is-active', 'is-entering', 'is-exiting', 'is-revealed'); });
+        scene.classList.add('is-active', 'is-revealed');
+        void scene.offsetWidth;
+
+        var content = scene.querySelector('.scene-content');
+        var record = { i: idx, cls: scene.className.replace('scene ', '').replace(' is-active', '').replace(' is-revealed', '') };
+        if (content) {
+          var cr = content.getBoundingClientRect();
+          record.content = { x: Math.round(cr.x), y: Math.round(cr.y), w: Math.round(cr.width), h: Math.round(cr.height) };
+          record.vClip = content.scrollHeight - content.clientHeight;
+          record.hClip = content.scrollWidth - content.clientWidth;
+          var kids = Array.prototype.slice.call(content.children);
+          record.children = kids.map(function (k) {
+            var r = k.getBoundingClientRect();
+            return { c: (k.className || k.tagName).toString().split(' ')[0], x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), br: Math.round(r.bottom) };
+          });
+          var heading = content.querySelector('h1,h2');
+          record.heading = heading ? heading.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+        }
+        out.scenes.push(record);
+      });
+
+      var tamil = doc.querySelector('.is-tamil-scene .tq-primary');
+      out.tamil = tamil ? {
+        text: tamil.textContent.trim(),
+        font: getComputedStyle(tamil).fontFamily,
+        spacing: getComputedStyle(tamil).letterSpacing,
+        width: Math.round(tamil.getBoundingClientRect().width)
+      } : null;
+
+      out.fonts = {
+        status: doc.fonts.status,
+        cormorant: doc.fonts.check('600 16px "Cormorant Garamond"'),
+        cormorant400: doc.fonts.check('16px "Cormorant Garamond"'),
+        playfair: doc.fonts.check('600 16px "Playfair Display"'),
+        dmsans: doc.fonts.check('400 16px "DM Sans"'),
+        tamil: doc.fonts.check('400 16px "Noto Serif Tamil"')
+      };
+      out.controlButtons = doc.querySelectorAll('#billboard-controls button').length;
+      out.sceneCount = doc.querySelectorAll('.scene').length;
+      out.overflow = { docW: doc.documentElement.scrollWidth, innerW: win.innerWidth, docH: doc.documentElement.scrollHeight, innerH: win.innerHeight };
+      out.controls = (function () {
+        var el = doc.getElementById('billboard-controls');
+        if (!el) return null;
+        var r = el.getBoundingClientRect();
+        return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), br: Math.round(r.bottom), right: Math.round(r.right) };
+      })();
+
+      document.body.textContent = 'QA_RESULT:' + JSON.stringify(out);
+    } catch (err) {
+      document.body.textContent = 'QA_ERROR:' + String(err && err.stack || err);
+    }
+  }
+})();
+</script>
+</body></html>
