@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MADURAI BOOK EXPO â€” Where Every Story Begins.</title>
+  <meta name="description"
+    content="Madurai Book Expo â€” Cinematic 4K Digital Advertising Billboard. Where Every Story Begins.">
+
+  <!-- Global Editorial Typography: Cormorant Garamond, Playfair Display, DM Sans & Noto Serif Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="is-loading">
+
+  <!-- Subtle Preload Curtain (prevents image flicker on initial boot) -->
+  <div class="boot-curtain" id="boot-curtain" aria-hidden="true">
+    <div class="boot-emblem">
+      <svg class="boot-book-svg" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+        <path d="M32 10C23 4 11 5 4 9v29c7-4 19-5 28 1 9-6 21-5 28-1V9c-7-4-19-5-28 1z" stroke="#D6A66B"
+          stroke-width="1.6" fill="rgba(166,75,50,0.22)" />
+        <path d="M32 10v29" stroke="#D6A66B" stroke-width="1.6" />
+      </svg>
+      <span class="boot-title">MADURAI BOOK EXPO</span>
+      <span class="boot-sub">Where Every Story Begins.</span>
+    </div>
+  </div>
+
+  <!-- Ambient Cinema Grain & Vignette -->
+  <div class="billboard-grain" aria-hidden="true"></div>
+  <div class="billboard-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Broadcast Corner Watermark (Non-navigational) -->
+  <div class="broadcast-mark" id="broadcast-mark" aria-live="polite">
+    <span class="mark-seal" aria-hidden="true">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H13v19H6.5A2.5 2.5 0 0 1 4 20.5v-14z" />
+        <path d="M24 6.5A2.5 2.5 0 0 0 21.5 4H15v19h6.5a2.5 2.5 0 0 0 2.5-2.5v-14z" />
+      </svg>
+    </span>
+    <span class="mark-copy">
+      <span class="mark-brand" id="mark-brand">MADURAI BOOK EXPO</span>
+      <span class="mark-scene" id="mark-scene">SCENE 01 Â· GRAND INTRODUCTION</span>
+    </span>
+  </div>
+
+  <!-- Discreet Playback Control Only (Auto-dims when pointer is idle) -->
+  <div class="billboard-controls" id="billboard-controls" role="region" aria-label="Billboard playback control">
+    <button type="button" class="ctrl-pill" id="btn-play-pause" aria-pressed="true"
+      title="Pause or Play Broadcast (Space / P)">
+      <svg class="timer-ring" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="ring-bg" cx="12" cy="12" r="9.5" />
+        <circle class="ring-fg" id="scene-ring-progress" cx="12" cy="12" r="9.5" />
+      </svg>
+      <span class="ctrl-icon" id="play-pause-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="currentColor">
+          <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
+          <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
+        </svg>
+      </span>
+      <span class="ctrl-label" id="play-pause-label">Live</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       FULL-SCREEN DIGITAL BILLBOARD STAGE (Continuous Automatic Loop)
+       ======================================================================== -->
+  <main class="billboard-stage" id="billboard-stage" aria-live="off">
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 01 â€” GRAND INTRODUCTION
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--intro is-active" data-scene="0" data-duration="7500" data-brand="MADURAI BOOK EXPO"
+      data-label="SCENE 01 Â· GRAND INTRODUCTION" aria-label="Scene 01: Grand Introduction">
+      <div class="scene-bg">
+        <img src="assets/images/hero-expo.jpg" alt="Warm luxury bookstore exhibition hall illuminated by golden light"
+          class="bg-media kenburns-zoom">
+        <div class="bg-wash wash-intro"></div>
+        <div class="parallax-sheen" aria-hidden="true"></div>
+        <div class="ambient-glow glow-terracotta"></div>
+      </div>
+
+      <!-- Floating 3D Books & Golden Light Motes -->
+      <div class="floating-books-layer" aria-hidden="true">
+        <div class="float-book fb-1" style="--c1:#A64B32; --c2:#3A211B; --foil:#D6A66B;">
+          <span class="fb-spine"></span>
+          <span class="fb-face"><span class="fb-rule"></span><span class="fb-ornament">âœ¦</span><span
+              class="fb-rule short"></span></span>
+          <span class="fb-pages"></span>
+        </div>
+        <div class="float-book fb-2" style="--c1:#7D3422; --c2:#281511; --foil:#F3E5D5;">
+          <span class="fb-spine"></span>
+          <span class="fb-face"><span class="fb-rule"></span><span class="fb-ornament">â¦</span><span
+              class="fb-rule short"></span></span>
+          <span class="fb-pages"></span>
+        </div>
+        <div class="float-book fb-3" style="--c1:#C47755; --c2:#582B1E; --foil:#F3E5D5;">
+          <span class="fb-spine"></span>
+          <span class="fb-face"><span class="fb-rule"></span><span class="fb-ornament">â–</span><span
+              class="fb-rule short"></span></span>
+          <span class="fb-pages"></span>
+        </div>
+        <div class="float-book fb-4" style="--c1:#542B22; --c2:#22110E; --foil:#D6A66B;">
+          <span class="fb-spine"></span>
+          <span class="fb-face"><span class="fb-rule"></span><span class="fb-ornament">âœ§</span><span
+              class="fb-rule short"></span></span>
+          <span class="fb-pages"></span>
+        </div>
+        <div class="float-book fb-5" style="--c1:#93412B; --c2:#3A211B; --foil:#D6A66B;">
+          <span class="fb-spine"></span>
+          <span class="fb-face"><span class="fb-rule"></span><span class="fb-ornament">â‹</span><span
+              class="fb-rule short"></span></span>
+          <span class="fb-pages"></span>
+        </div>
+        <div class="gold-dust" id="intro-dust"></div>
+      </div>
+
+      <div class="scene-content intro-layout">
+        <!-- Cinematic Opening Book Animation -->
+        <div class="opening-book-showcase anim-up" data-delay="120" aria-hidden="true">
+          <div class="opening-book-aura"></div>
+          <div class="opening-book-3d">
+            <div class="ob-cover ob-cover-left"></div>
+            <div class="ob-cover ob-cover-right"></div>
+            <div class="ob-pages-base"></div>
+            <div class="ob-leaf ob-leaf-1"></div>
+            <div class="ob-leaf ob-leaf-2"></div>
+            <div class="ob-leaf ob-leaf-3"></div>
+            <div class="ob-spine-crest">âœ¦</div>
+          </div>
+        </div>
+
+        <div class="intro-crest anim-up" data-delay="220">
+          <span class="crest-hairline"></span>
+          <span>LITERARY HERITAGE &amp; MODERN STORIES</span>
+          <span class="crest-hairline"></span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="mask-row"><span class="mask-inner anim-mask" data-delay="340">MADURAI</span></span>
+          <span class="mask-row"><span class="mask-inner text-gold anim-mask" data-delay="480">BOOK EXPO</span></span>
+        </h1>
+
+        <p class="hero-tagline anim-up" data-delay="640">Where Every Story Begins.</p>
+
+        <div class="hero-subline anim-up" data-delay="780">
+          <span class="subline-rule"></span>
+          <span>â€œStep Into a World of Stories.â€</span>
+          <span class="subline-rule"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 02 â€” EXPLORE THE WORLD OF BOOKS
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--categories" data-scene="1" data-duration="8200" data-brand="MADURAI BOOK EXPO"
+      data-label="SCENE 02 Â· EXPLORE THE WORLD OF BOOKS" aria-label="Scene 02: Explore the World of Books">
+      <div class="scene-bg">
+        <img src="assets/images/showroom-gallery.jpg" alt="Architectural terracotta showroom hall"
+          class="bg-media kenburns-pan">
+        <div class="bg-wash wash-editorial"></div>
+        <div class="parallax-sheen" aria-hidden="true"></div>
+      </div>
+
+      <div class="scene-content categories-layout">
+        <header class="categories-header">
+          <div class="editorial-eyebrow anim-up" data-delay="100">
+            <span class="eyebrow-num">02</span>
+            <span class="eyebrow-rule"></span>
+            <span>EXPLORE THE WORLD OF BOOKS</span>
+          </div>
+          <h2 class="editorial-display anim-up" data-delay="220">
+            â€œEvery Book Has a Story. <em>Discover Yours.</em>â€
+          </h2>
+          <div class="category-ticker anim-up" id="category-ticker" data-delay="320"
+            aria-label="Featured book categories"></div>
+        </header>
+
+        <!-- Dual Smooth Horizontal Moving Book-Cover Displays -->
+        <div class="marquee-stage anim-up" data-delay="400">
+          <div class="marquee-track track-forward" id="marquee-row-1"></div>
+          <div class="marquee-track track-reverse" id="marquee-row-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 03 (03.1 â€“ 03.6) â€” VENDOR SHOWCASE (6 Distinct Vendors)
+         Populated cleanly from js/data.js inside the Terracotta design system
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--vendor vendor-tamil" data-scene="2" data-duration="8500" data-vendor-id="tamil"
+      data-brand="à®®à®¤à¯à®°à¯ˆ à®ªà¯à®¤à¯à®¤à®•à®•à¯ à®•à®£à¯à®•à®¾à®Ÿà¯à®šà®¿" data-label="à®•à®¾à®Ÿà¯à®šà®¿ 03.1 Â· à®¤à®®à®¿à®´à¯ à®‡à®²à®•à¯à®•à®¿à®¯à®®à¯" lang="ta"
+      aria-label="à®µà®¿à®±à¯à®ªà®©à¯ˆà®¯à®¾à®³à®°à¯ 01: à®¤à®®à®¿à®´à¯ à®‡à®²à®•à¯à®•à®¿à®¯à®®à¯"></section>
+
+    <section class="scene scene--vendor vendor-fiction" data-scene="3" data-duration="6800" data-vendor-id="fiction"
+      data-brand="MADURAI BOOK EXPO" data-label="SCENE 03.2 Â· FICTION &amp; NOVELS"
+      aria-label="Vendor 02: Fiction and Novels"></section>
+
+    <section class="scene scene--vendor vendor-science" data-scene="4" data-duration="6800" data-vendor-id="science"
+      data-brand="MADURAI BOOK EXPO" data-label="SCENE 03.3 Â· SCIENCE &amp; TECHNOLOGY"
+      aria-label="Vendor 03: Science and Technology"></section>
+
+    <section class="scene scene--vendor vendor-history" data-scene="5" data-duration="6800" data-vendor-id="history"
+      data-brand="MADURAI BOOK EXPO" data-label="SCENE 03.4 Â· HISTORY &amp; CULTURE"
+      aria-label="Vendor 04: History and Culture"></section>
+
+    <section class="scene scene--vendor vendor-children" data-scene="6" data-duration="6800" data-vendor-id="children"
+      data-brand="MADURAI BOOK EXPO" data-label="SCENE 03.5 Â· CHILDREN'S BOOKS"
+      aria-label="Vendor 05: Children's Books"></section>
+
+    <section class="scene scene--vendor vendor-art" data-scene="7" data-duration="6800" data-vendor-id="art"
+      data-brand="MADURAI BOOK EXPO" data-label="SCENE 03.6 Â· ART &amp; CREATIVITY"
+      aria-label="Vendor 06: Art and Creativity"></section>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 04 â€” FEATURED BOOK COLLECTIONS (Luxury Showroom Gallery)
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--collections" data-scene="8" data-duration="8500" data-brand="MADURAI BOOK EXPO"
+      data-label="SCENE 04 Â· FEATURED BOOK COLLECTIONS" aria-label="Scene 04: Featured Book Collections">
+      <div class="scene-bg">
+        <img src="assets/images/showroom-gallery.jpg" alt="Luxury editorial showroom with warm terracotta arches"
+          class="bg-media kenburns-zoom">
+        <div class="bg-wash wash-showroom"></div>
+      </div>
+
+      <div class="scene-content collections-layout">
+        <div class="collections-header">
+          <div class="editorial-eyebrow anim-up" data-delay="100">
+            <span class="eyebrow-num">04</span>
+            <span class="eyebrow-rule"></span>
+            <span>FEATURED BOOK COLLECTIONS</span>
+          </div>
+          <h2 class="editorial-display anim-up" data-delay="220">
+            Curated Editions in the <em>Spotlight</em>
+          </h2>
+          <p class="collections-caption anim-up" data-delay="340" id="collections-active-cat">
+            Showroom Selection Â· Heirloom Hardcovers &amp; Collector Folios
+          </p>
+        </div>
+
+        <div class="showroom-stage" id="showroom-stage">
+          <!-- Populated dynamically with Hero Pedestal + 6 Category-Arranged 3D Books -->
+        </div>
+      </div>
+    </section>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 05 â€” THE READING EXPERIENCE
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--experience" data-scene="9" data-duration="7500" data-brand="MADURAI BOOK EXPO"
+      data-label="SCENE 05 Â· THE READING EXPERIENCE" aria-label="Scene 05: The Reading Experience">
+      <div class="scene-bg">
+        <img src="assets/images/gallery-reading.jpg" alt="Warm sunlit bookstore aisle with readers browsing shelves"
+          class="bg-media kenburns-pan">
+        <div class="bg-wash wash-experience"></div>
+      </div>
+
+      <div class="scene-content experience-layout">
+        <div class="experience-copy">
+          <div class="editorial-eyebrow anim-up" data-delay="80">
+            <span class="eyebrow-num">05</span>
+            <span class="eyebrow-rule"></span>
+            <span>THE READING EXPERIENCE</span>
+          </div>
+
+          <div class="experience-statements">
+            <h2 class="exp-line anim-mask-block" data-delay="200">
+              <span>Discover New Stories.</span>
+            </h2>
+            <h2 class="exp-line exp-gold anim-mask-block" data-delay="420">
+              <span>Explore New Ideas.</span>
+            </h2>
+            <h2 class="exp-line exp-italic anim-mask-block" data-delay="640">
+              <span>Find Your Next Favourite Book.</span>
+            </h2>
+          </div>
+
+          <p class="exp-subtext anim-up" data-delay="820">
+            Quiet aisles bathed in warm terracotta light â€” where printed pages invite you to pause, wonder, and imagine.
+          </p>
+        </div>
+
+        <!-- Masked Editorial Photography Triptych -->
+        <div class="experience-gallery" aria-hidden="true">
+          <figure class="exp-frame exp-frame-tall anim-clip" data-delay="240">
+            <img src="assets/images/about-expo.jpg" alt="Families and readers exploring illustrated books together">
+            <figcaption>Exploring Stories Together</figcaption>
+          </figure>
+          <div class="exp-frame-stack">
+            <figure class="exp-frame exp-frame-wide anim-clip" data-delay="420">
+              <img src="assets/images/closeup-pages.jpg"
+                alt="Close-up of deckle-edged book pages bathed in golden sunlight">
+              <figcaption>Close-Up of Living Pages</figcaption>
+            </figure>
+            <figure class="exp-frame exp-frame-wide anim-clip" data-delay="580">
+              <img src="assets/images/vendor-poetry.jpg"
+                alt="Artistic bookstore table with linen-bound books and filter coffee">
+              <figcaption>Artistic Bookstore Atmosphere</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+         SCENE 06 â€” GRAND CLOSING ADVERTISEMENT
+         â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <section class="scene scene--closing" data-scene="10" data-duration="7500" data-brand="MADURAI BOOK EXPO"
+      data-label="SCENE 06 Â· WHERE EVERY STORY BEGINS" aria-label="Scene 06: Grand Closing Advertisement">
+      <div class="scene-bg">
+        <img src="assets/images/gallery-stalls.jpg" alt="Illuminated classical bookshelves"
+          class="bg-media kenburns-zoom-out">
+        <div class="bg-wash wash-closing"></div>
+        <div class="ambient-glow glow-closing"></div>
+      </div>
+
+      <!-- Slow-Motion Floating Books -->
+      <div class="floating-books-layer closing-floaters" aria-hidden="true">
+        <div class="float-book cb-1" style="--c1:#A64B32; --c2:#3A211B; --foil:#D6A66B;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">âœ¦</span></span><span
+            class="fb-pages"></span></div>
+        <div class="float-book cb-2" style="--c1:#C47755; --c2:#4D271D; --foil:#F3E5D5;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">â¦</span></span><span
+            class="fb-pages"></span></div>
+        <div class="float-book cb-3" style="--c1:#6E3022; --c2:#281510; --foil:#D6A66B;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">â–</span></span><span
+            class="fb-pages"></span></div>
+        <div class="float-book cb-4" style="--c1:#8A4533; --c2:#3A211B; --foil:#F3E5D5;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">âœ§</span></span><span
+            class="fb-pages"></span></div>
+        <div class="float-book cb-5" style="--c1:#B56248; --c2:#412119; --foil:#D6A66B;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">â‹</span></span><span
+            class="fb-pages"></span></div>
+        <div class="float-book cb-6" style="--c1:#592B20; --c2:#22110C; --foil:#D6A66B;"><span
+            class="fb-spine"></span><span class="fb-face"><span class="fb-ornament">â˜…</span></span><span
+            class="fb-pages"></span></div>
+      </div>
+
+      <div class="scene-content closing-layout">
+        <div class="closing-seal anim-up" data-delay="140">
+          <span class="seal-ornament" aria-hidden="true">âœ¦</span>
+          <span>GRAND LITERARY EXHIBITION</span>
+          <span class="seal-ornament" aria-hidden="true">âœ¦</span>
+        </div>
+
+        <h2 class="closing-headline">
+          <span class="mask-row"><span class="mask-inner anim-mask" data-delay="280">OPEN A BOOK.</span></span>
+          <span class="mask-row"><span class="mask-inner text-gold anim-mask" data-delay="460">DISCOVER A
+              WORLD.</span></span>
+        </h2>
+
+        <div class="closing-brand-lockup anim-up" data-delay="660">
+          <span class="closing-brand">MADURAI BOOK EXPO</span>
+          <span class="closing-divider" aria-hidden="true"></span>
+          <span class="closing-tagline">â€œWhere Every Story Begins.â€</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hairline Broadcast Progress Bar along Bottom Edge -->
+  <div class="broadcast-progress-track" aria-hidden="true">
+    <div class="broadcast-progress-fill" id="broadcast-progress-fill"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/animator.js"></script>
+  <script src="js/app.js"></script>
+<script>
+(function () {
+  var rafQueue = [];
+  window.requestAnimationFrame = function (cb) {
+    rafQueue.push(cb);
+    return rafQueue.length;
+  };
+
+  var fakeNow = performance.now() + 1200;
+  var capturedError = null;
+  var sleep = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+
+  function step(ms) {
+    var end = fakeNow + ms;
+    while (fakeNow < end) {
+      fakeNow += 20;
+      var batch = rafQueue.splice(0, rafQueue.length);
+      if (!batch.length) return false;
+      for (var i = 0; i < batch.length; i += 1) {
+        try {
+          batch[i](fakeNow);
+        } catch (err) {
+          capturedError = capturedError || String((err && err.stack) || err);
+        }
+      }
+    }
+    return true;
+  }
+
+  function activeScene(doc) {
+    var el = doc.querySelector('.scene.is-active');
+    return el ? Number(el.dataset.scene) : null;
+  }
+
+  function visibleCount(doc) {
+    return Array.prototype.filter.call(doc.querySelectorAll('.scene'), function (el) {
+      return parseFloat(getComputedStyle(el).opacity) > 0.01;
+    }).length;
+  }
+
+  async function waitFor(predicate, timeoutMs) {
+    var waited = 0;
+    while (waited < timeoutMs) {
+      if (predicate()) return true;
+      await sleep(100);
+      waited += 100;
+    }
+    return false;
+  }
+
+  async function run() {
+    var result = {
+      booted: false,
+      sceneCount: 0,
+      initial: null,
+      paused: null,
+      resumed: null,
+      ringBefore: null,
+      ringAfter: null,
+      transitions: [],
+      finalActive: null,
+      finalMark: null,
+      error: null
+    };
+
+    result.booted = await waitFor(function () {
+      return !document.body.classList.contains('is-loading');
+    }, 12000);
+
+    result.sceneCount = document.querySelectorAll('.scene').length;
+    if (!result.booted) return result;
+
+    var playBtn = document.getElementById('btn-play-pause');
+    var playLabel = document.getElementById('play-pause-label');
+    var ring = document.getElementById('scene-ring-progress');
+    var markScene = document.getElementById('mark-scene');
+
+    step(240);
+    result.initial = {
+      label: playLabel.textContent.trim(),
+      active: activeScene(document),
+      ring: ring.style.strokeDashoffset,
+      progress: document.getElementById('broadcast-progress-fill').style.width
+    };
+    result.ringBefore = ring.style.strokeDashoffset;
+
+    playBtn.click();
+    var pauseRing = ring.style.strokeDashoffset;
+    step(240);
+    result.paused = {
+      label: playLabel.textContent.trim(),
+      bodyPaused: document.body.classList.contains('is-paused'),
+      sameScene: activeScene(document) === result.initial.active,
+      ringFrozen: ring.style.strokeDashoffset === pauseRing
+    };
+
+    playBtn.click();
+    step(240);
+    result.resumed = {
+      label: playLabel.textContent.trim(),
+      bodyPaused: document.body.classList.contains('is-paused'),
+      active: activeScene(document),
+      ring: ring.style.strokeDashoffset
+    };
+    result.ringAfter = ring.style.strokeDashoffset;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.scene'), function (scene) {
+      scene.dataset.duration = '300';
+    });
+
+    for (var t = 0; t < 11; t += 1) {
+      var from = activeScene(document);
+      step(360);
+      var to = activeScene(document);
+      var minVisible = 9;
+      for (var sample = 0; sample < 14; sample += 1) {
+        await sleep(100);
+        var count = visibleCount(document);
+        if (count < minVisible) minVisible = count;
+      }
+      result.transitions.push({
+        from: from,
+        to: to,
+        advanced: to !== from,
+        minVisible: minVisible
+      });
+      if (to === from) break;
+    }
+
+    result.finalActive = activeScene(document);
+    result.finalMark = markScene ? markScene.textContent : null;
+    result.error = capturedError;
+    return result;
+  }
+
+  run().then(function (result) {
+    var advanced = result.transitions.filter(function (item) { return item.advanced; }).length;
+    var minVisible = result.transitions.reduce(function (min, item) {
+      return Math.min(min, item.minVisible);
+    }, 9);
+    var ringMoved = result.ringBefore !== null && result.ringAfter !== null &&
+      result.ringBefore !== '' && result.ringAfter !== '' &&
+      Number(result.ringAfter) < Number(result.ringBefore);
+
+    result.summary = {
+      advanced: advanced,
+      minVisible: minVisible,
+      ringMoved: ringMoved,
+      wrappedToStart: result.finalActive === 0
+    };
+
+    result.ok = result.booted === true &&
+      result.sceneCount === 11 &&
+      result.initial.label === 'Live' &&
+      result.paused.label === 'Paused' &&
+      result.paused.bodyPaused === true &&
+      result.paused.sameScene === true &&
+      result.paused.ringFrozen === true &&
+      result.resumed.label === 'Live' &&
+      result.resumed.bodyPaused === false &&
+      advanced === 11 &&
+      minVisible >= 1 &&
+      ringMoved === true &&
+      result.finalActive === 0 &&
+      result.error === null;
+
+    var pre = document.createElement('pre');
+    pre.id = 'auto-result';
+    pre.style.display = 'none';
+    pre.textContent = 'AUTO_RESULT:' + JSON.stringify(result);
+    document.body.appendChild(pre);
+  }).catch(function (err) {
+    var pre = document.createElement('pre');
+    pre.id = 'auto-result';
+    pre.style.display = 'none';
+    pre.textContent = 'AUTO_ERROR:' + String((err && err.stack) || err);
+    document.body.appendChild(pre);
+  });
+})();
+</script>
+
+</body>
+
+</html>

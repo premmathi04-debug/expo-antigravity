@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Behavior QA</title>
+<style>html,body{margin:0;padding:0;background:#000;color:#fff;font:14px monospace}iframe{border:0;display:block;width:1920px;height:1080px}pre{position:fixed;left:0;top:0;z-index:9;background:#000;color:#0f0;padding:8px;max-width:100%;white-space:pre-wrap}</style>
+</head><body>
+<iframe id="frame" src="index.html"></iframe>
+<pre id="out">running...</pre>
+<script>
+(function () {
+  var frame = document.getElementById('frame');
+  var out = document.getElementById('out');
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  frame.addEventListener('load', function () {
+    setTimeout(run, 3600);
+  });
+
+  async function run() {
+    try {
+      var win = frame.contentWindow;
+      var doc = frame.contentDocument;
+      var results = {};
+
+      results.booted = !doc.body.classList.contains('is-loading');
+      results.sceneCount = doc.querySelectorAll('.scene').length;
+      results.fonts = {
+        cormorant: doc.fonts.check('600 16px "Cormorant Garamond"'),
+        playfair: doc.fonts.check('600 16px "Playfair Display"'),
+        dmsans: doc.fonts.check('400 16px "DM Sans"'),
+        tamil: doc.fonts.check('400 16px "Noto Serif Tamil"')
+      };
+
+      var playBtn = doc.getElementById('btn-play-pause');
+      var playLabel = doc.getElementById('play-pause-label');
+      var ring = doc.getElementById('scene-ring-progress');
+      var progress = doc.getElementById('broadcast-progress-fill');
+
+      results.initial = {
+        label: playLabel.textContent.trim(),
+        activeScene: Number(doc.querySelector('.scene.is-active').dataset.scene),
+        ringOffset: ring.style.strokeDashoffset,
+        progressWidth: progress.style.width
+      };
+
+      playBtn.click();
+      await sleep(450);
+      var pausedOffset = ring.style.strokeDashoffset;
+      results.paused = {
+        label: playLabel.textContent.trim(),
+        bodyClass: doc.body.classList.contains('is-paused'),
+        ariaPressed: playBtn.getAttribute('aria-pressed'),
+        ringOffset: pausedOffset
+      };
+
+      await sleep(900);
+      results.pausedHold = {
+        sameScene: Number(doc.querySelector('.scene.is-active').dataset.scene) === results.initial.activeScene,
+        ringUnchanged: ring.style.strokeDashoffset === pausedOffset
+      };
+
+      playBtn.click();
+      await sleep(350);
+      results.resumed = {
+        label: playLabel.textContent.trim(),
+        bodyClass: doc.body.classList.contains('is-paused'),
+        ariaPressed: playBtn.getAttribute('aria-pressed')
+      };
+
+      var active = doc.querySelector('.scene.is-active');
+      var before = Number(active.dataset.scene);
+      active.dataset.duration = '900';
+
+      var minVisible = 99;
+      var maxVisible = 0;
+      var advanced = false;
+      var newIndex = before;
+
+      for (var i = 0; i < 70; i += 1) {
+        await sleep(50);
+        var visible = Array.prototype.filter.call(doc.querySelectorAll('.scene'), function (s) {
+          return parseFloat(getComputedStyle(s).opacity) > 0.01;
+        }).length;
+        if (visible < minVisible) minVisible = visible;
+        if (visible > maxVisible) maxVisible = visible;
+        var cur = doc.querySelector('.scene.is-active');
+        if (cur && Number(cur.dataset.scene) !== before) {
+          advanced = true;
+          newIndex = Number(cur.dataset.scene);
+          break;
+        }
+      }
+
+      await sleep(250);
+      results.transition = {
+        from: before,
+        to: newIndex,
+        advanced: advanced,
+        minVisibleScenes: minVisible,
+        maxVisibleScenes: maxVisible,
+        activeIsVisible: parseFloat(getComputedStyle(doc.querySelector('.scene.is-active')).opacity) > 0.5,
+        activeCount: doc.querySelectorAll('.scene.is-active').length,
+        exitingExists: doc.querySelectorAll('.scene.is-exiting').length
+      };
+
+      results.ok = results.booted && results.sceneCount === 11 &&
+        results.paused.bodyClass && results.paused.label === 'Paused' &&
+        results.pausedHold.sameScene && results.pausedHold.ringUnchanged &&
+        !results.resumed.bodyClass && results.resumed.label === 'Live' &&
+        results.transition.advanced && results.transition.minVisibleScenes >= 1 &&
+        results.transition.activeIsVisible;
+
+      out.textContent = 'BEHAVIOR_RESULT:' + JSON.stringify(results);
+    } catch (err) {
+      out.textContent = 'BEHAVIOR_ERROR:' + String(err && err.stack || err);
+    }
+  }
+})();
+</script>
+</body></html>
